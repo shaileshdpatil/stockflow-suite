@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { CustomerForm } from "@/components/orders/customer-form";
-import { AppShell } from "@/components/shell/app-shell";
 import { Button } from "@/components/ui/button";
 import { getCustomersPageData } from "@/lib/orders/queries";
 import { getShellContext } from "@/lib/shell-context";
@@ -29,12 +28,7 @@ export default async function CustomersPage({
   const canManageCustomers = user.role === "ADMIN" || user.role === "SALES";
 
   return (
-    <AppShell
-      title="Customers"
-      userName={user.name || user.email}
-      role={user.role}
-      companyName={companyName}
-    >
+    <>
       <div className={styles.pageHeader}>
         <div>
           <h2>Customers</h2>
@@ -84,6 +78,6 @@ export default async function CustomersPage({
           </tbody>
         </table>
       </div>
-    </AppShell>
+    </>
   );
 }

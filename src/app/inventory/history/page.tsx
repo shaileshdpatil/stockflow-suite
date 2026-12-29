@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
-import { AppShell } from "@/components/shell/app-shell";
 import { Button } from "@/components/ui/button";
 import { getStockHistoryPageData } from "@/lib/inventory/queries";
 import { getShellContext } from "@/lib/shell-context";
@@ -37,12 +36,7 @@ export default async function StockHistoryPage({
   }
 
   return (
-    <AppShell
-      title="Stock History"
-      userName={user.name || user.email}
-      role={user.role}
-      companyName={companyName}
-    >
+    <>
       <div className={styles.pageHeader}>
         <div>
           <h2>Stock History</h2>
@@ -157,6 +151,6 @@ export default async function StockHistoryPage({
           )}
         </div>
       </div>
-    </AppShell>
+    </>
   );
 }
