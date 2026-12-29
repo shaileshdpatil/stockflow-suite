@@ -1,5 +1,6 @@
 .loginPage {
   min-height: 100vh;
+  min-height: 100dvh;
   display: grid;
   grid-template-columns: 1fr;
   background-color: var(--background);
@@ -12,11 +13,12 @@
 
 .brandPanel {
   position: relative;
-  display: flex;
+  display: none;
   flex-direction: column;
   justify-content: center;
-  padding: 2.5rem 2rem;
-  border-bottom: 1px solid var(--border);
+  min-width: 0;
+  padding: 4rem;
+  border-right: 1px solid var(--border);
   background:
     radial-gradient(
       circle at 20% 20%,
@@ -31,19 +33,13 @@
     linear-gradient(145deg, #0b1220 0%, #0f1d2e 100%);
 
   @media (min-width: 900px) {
-    padding: 4rem;
-    border-bottom: none;
-    border-right: 1px solid var(--border);
+    display: flex;
   }
 }
 
 .brandContent {
   max-width: 28rem;
-  margin: 0 auto;
-
-  @media (min-width: 900px) {
-    margin: 0;
-  }
+  margin: 0;
 }
 
 .brandBadge {
@@ -80,7 +76,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 2rem 1rem;
+  min-width: 0;
+  padding: 1.5rem 1rem;
 
   @media (min-width: 640px) {
     padding: 2.5rem 1.5rem;
@@ -90,12 +87,17 @@
 .loginCard {
   width: 100%;
   max-width: 25rem;
-  padding: 1.5rem;
+  min-width: 0;
+  padding: 1.25rem;
   border: 1px solid var(--border);
   border-radius: var(--radius-xl);
   background-color: var(--card);
   color: var(--card-foreground);
   box-shadow: 0 16px 40px rgb(0 0 0 / 0.35);
+
+  @media (min-width: 400px) {
+    padding: 1.5rem;
+  }
 
   @media (min-width: 640px) {
     padding: 2rem;
@@ -137,15 +139,22 @@
   }
 
   input {
-    height: 2.625rem;
+    width: 100%;
+    min-width: 0;
+    height: 2.75rem;
     padding: 0 0.875rem;
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
     background-color: var(--background);
     color: var(--foreground);
     font-family: inherit;
-    font-size: 0.875rem;
+    font-size: 1rem;
     transition: border-color 150ms ease, box-shadow 150ms ease;
+
+    @media (min-width: 640px) {
+      height: 2.625rem;
+      font-size: 0.875rem;
+    }
 
     &::placeholder {
       color: var(--muted-foreground);
@@ -189,9 +198,13 @@
 
 .submitButton {
   width: 100%;
-  height: 2.625rem;
+  height: 2.75rem;
   margin-top: 0.25rem;
   font-weight: 600;
+
+  @media (min-width: 640px) {
+    height: 2.625rem;
+  }
 }
 
 .spinner {

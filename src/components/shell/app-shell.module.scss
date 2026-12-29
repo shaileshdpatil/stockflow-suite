@@ -20,13 +20,10 @@
 
 .sidebar {
   position: fixed;
-  top: 0;
-  bottom: 0;
+  inset-y: 0;
   left: 0;
   z-index: 40;
   width: 15.5rem;
-  height: 100dvh;
-  overflow-y: auto;
   display: flex;
   flex-direction: column;
   padding: 1.25rem 1rem;
