@@ -80,10 +80,20 @@
   html {
     @apply font-sans;
     color-scheme: dark;
+    overflow-x: clip;
   }
   body {
     @apply bg-background text-foreground;
     font-family: var(--font-sans), sans-serif;
+    overflow-x: clip;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  a[href] {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
   }
   input,
   button,

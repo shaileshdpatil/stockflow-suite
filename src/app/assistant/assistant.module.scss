@@ -1,3 +1,5 @@
+@use "../../styles/responsive-table" as *;
+
 .pageHeader {
   margin-bottom: 1.25rem;
 
@@ -18,12 +20,17 @@
 .chatCard {
   display: flex;
   flex-direction: column;
-  height: calc(100vh - 13.5rem);
-  min-height: 26rem;
+  height: calc(100dvh - 11.5rem);
+  min-height: 22rem;
   border: 1px solid var(--border);
   border-radius: var(--radius-xl);
   background-color: var(--card);
   overflow: hidden;
+
+  @media (min-width: 768px) {
+    height: calc(100dvh - 13.5rem);
+    min-height: 26rem;
+  }
 }
 
 .promptsBar {
@@ -85,20 +92,29 @@
 }
 
 .message {
-  max-width: 90%;
-  padding: 0.875rem 1.125rem;
+  max-width: 100%;
+  padding: 0.75rem 1rem;
   border-radius: var(--radius-lg);
   font-size: 0.875rem;
   line-height: 1.6;
+
+  @media (min-width: 640px) {
+    max-width: 90%;
+    padding: 0.875rem 1.125rem;
+  }
 }
 
 .userMessage {
   align-self: flex-end;
-  max-width: 75%;
+  max-width: 85%;
   background-color: color-mix(in srgb, var(--accent) 18%, var(--card));
   border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--border));
   color: var(--foreground);
   white-space: pre-wrap;
+
+  @media (min-width: 640px) {
+    max-width: 75%;
+  }
 }
 
 .assistantMessage {
@@ -155,6 +171,8 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   background-color: var(--card);
+
+  @include responsive-table;
 }
 
 .mdTable {
@@ -214,6 +232,7 @@
 
 .chatInput {
   flex: 1;
+  min-width: 0;
   height: 2.5rem;
   padding: 0 0.875rem;
   border: 1px solid var(--border);

@@ -45,7 +45,28 @@ export function MarkdownMessage({ content }: { content: string }) {
         components={{
           table: ({ children }) => (
             <div className={styles.mdTableWrap}>
-              <table className={styles.mdTable}>{children}</table>
+              <table
+                className={styles.mdTable}
+                ref={(el) => {
+                  if (!el) return;
+                  const headers = Array.from(el.querySelectorAll("thead th")).map(
+                    (th) => th.textContent?.trim() ?? ""
+                  );
+                  for (const row of el.querySelectorAll("tbody tr")) {
+                    const cells = row.querySelectorAll("td");
+                    cells.forEach((td, idx) => {
+                      if (headers[idx]) {
+                        td.setAttribute("data-label", headers[idx]);
+                      }
+                      if (idx === 0) {
+                        td.setAttribute("data-primary", "true");
+                      }
+                    });
+                  }
+                }}
+              >
+                {children}
+              </table>
             </div>
           ),
           td: ({ children }) => <td>{linkifyOrderNumbers(children)}</td>,

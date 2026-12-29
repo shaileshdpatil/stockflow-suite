@@ -78,11 +78,19 @@ export default async function OrderDetailPage({ params }: OrderDetailPageProps) 
               <tbody>
                 {order.items.map((item) => (
                   <tr key={item.productId}>
-                    <td className="font-semibold text-accent">{item.sku}</td>
-                    <td>{item.name}</td>
-                    <td>{item.qty}</td>
-                    <td>${item.unitPrice.toFixed(2)}</td>
-                    <td>${(item.qty * item.unitPrice).toFixed(2)}</td>
+                    <td data-label="SKU" className="font-semibold text-accent">
+                      {item.sku}
+                    </td>
+                    <td data-label="Product" data-primary="true">
+                      {item.name}
+                    </td>
+                    <td data-label="Qty">{item.qty}</td>
+                    <td data-label="Unit Price">
+                      ${item.unitPrice.toFixed(2)}
+                    </td>
+                    <td data-label="Subtotal">
+                      ${(item.qty * item.unitPrice).toFixed(2)}
+                    </td>
                   </tr>
                 ))}
               </tbody>
