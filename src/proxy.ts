@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { auth } from "@/auth";
 
-const PROTECTED_PREFIXES = ["/dashboard", "/inventory", "/orders"];
+const PROTECTED_PREFIXES = ["/dashboard", "/inventory", "/orders", "/assistant"];
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;

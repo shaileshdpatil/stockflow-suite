@@ -29,6 +29,15 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
+## AI Assistant Packages
+
+- `react-markdown`: Safely renders streamed Markdown responses from the AI Assistant into React elements without allowing raw HTML.
+- `remark-gfm`: Adds GitHub Flavored Markdown support (such as tables) to `react-markdown`.
+
+### Chat Persistence Choice
+
+- Assistant chat history (up to the last 20 messages) is stored in browser `localStorage` keyed by `stockflow:assistant:<companyId>:<userId>` with a 24-hour expiration, rather than in MongoDB. This keeps read-only Q&A sessions fast and lightweight per user/company, avoids storing transient AI chatter in the primary operational database, and is automatically cleared on sign-out or via the **Clear chat** button.
+
 ## Deploy on Vercel
 
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
