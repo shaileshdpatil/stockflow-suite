@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   Boxes,
+  History,
   LayoutDashboard,
   Menu,
   Package,
@@ -26,6 +27,7 @@ interface AppShellProps {
 const NAV_ITEMS = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { href: "/inventory", label: "Inventory", icon: Package },
+  { href: "/inventory/history", label: "Stock History", icon: History },
   { href: "/orders", label: "Orders", icon: ShoppingCart },
 ];
 
@@ -75,7 +77,9 @@ export function AppShell({
           <span className={styles.navLabel}>Apps</span>
           {NAV_ITEMS.map(({ href, label, icon: Icon }) => {
             const isActive =
-              pathname === href || pathname.startsWith(`${href}/`);
+              href === "/inventory"
+                ? pathname === "/inventory"
+                : pathname === href || pathname.startsWith(`${href}/`);
             return (
               <Link
                 key={href}
