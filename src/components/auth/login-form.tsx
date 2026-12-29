@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import { Loader2 } from "lucide-react";
 import { loginAction, type LoginFormState } from "@/app/login/actions";
 import { Button } from "@/components/ui/button";
@@ -9,6 +9,8 @@ import styles from "@/app/login/login.module.scss";
 const initialState: LoginFormState = { error: null };
 
 export function LoginForm() {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [state, formAction, isPending] = useActionState(
     loginAction,
     initialState
@@ -30,6 +32,8 @@ export function LoginForm() {
           type="email"
           autoComplete="email"
           required
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
           placeholder="you@company.com"
         />
       </div>
@@ -42,6 +46,8 @@ export function LoginForm() {
           type="password"
           autoComplete="current-password"
           required
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
           placeholder="Enter your password"
         />
       </div>

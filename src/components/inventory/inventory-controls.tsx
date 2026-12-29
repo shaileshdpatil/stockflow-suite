@@ -44,8 +44,31 @@ export function InventoryControls({
   const [showAdjustStock, setShowAdjustStock] = useState(false);
   const [adjustRequestId, setAdjustRequestId] = useState("");
 
+  const [sku, setSku] = useState("");
+  const [prodName, setProdName] = useState("");
+  const [price, setPrice] = useState("");
+  const [reorderLevel, setReorderLevel] = useState("10");
+
+  const [adjustProductId, setAdjustProductId] = useState(
+    () => products[0]?.id ?? ""
+  );
+  const [adjustWarehouseId, setAdjustWarehouseId] = useState(
+    () => warehouses[0]?.id ?? ""
+  );
+  const [adjustUnits, setAdjustUnits] = useState("");
+  const [adjustWhy, setAdjustWhy] = useState("");
+
   const [createState, createFormAction, isCreating] = useActionState(
-    createProductAction,
+    async (prev: ActionState, formData: FormData) => {
+      const res = await createProductAction(prev, formData);
+      if (res.success) {
+        setSku("");
+        setProdName("");
+        setPrice("");
+        setReorderLevel("10");
+      }
+      return res;
+    },
     initialActionState
   );
   const [adjustState, adjustFormAction, isAdjusting] = useActionState(
@@ -53,6 +76,8 @@ export function InventoryControls({
       const res = await adjustStockAction(prev, formData);
       if (res.success) {
         setAdjustRequestId(crypto.randomUUID());
+        setAdjustUnits("");
+        setAdjustWhy("");
       }
       return res;
     },
@@ -145,6 +170,8 @@ export function InventoryControls({
                   name="sku"
                   className={styles.fieldInput}
                   required
+                  value={sku}
+                  onChange={(e) => setSku(e.target.value)}
                   placeholder="ACM-121"
                 />
               </div>
@@ -155,6 +182,8 @@ export function InventoryControls({
                   name="name"
                   className={styles.fieldInput}
                   required
+                  value={prodName}
+                  onChange={(e) => setProdName(e.target.value)}
                   placeholder="Barcode Scanner Pro"
                 />
               </div>
@@ -168,6 +197,8 @@ export function InventoryControls({
                   min="0"
                   className={styles.fieldInput}
                   required
+                  value={price}
+                  onChange={(e) => setPrice(e.target.value)}
                   placeholder="49.99"
                 />
               </div>
@@ -181,7 +212,8 @@ export function InventoryControls({
                   step="1"
                   className={styles.fieldInput}
                   required
-                  defaultValue="10"
+                  value={reorderLevel}
+                  onChange={(e) => setReorderLevel(e.target.value)}
                 />
               </div>
             </div>
@@ -223,6 +255,8 @@ export function InventoryControls({
                   name="productId"
                   className={styles.selectInput}
                   required
+                  value={adjustProductId}
+                  onChange={(e) => setAdjustProductId(e.target.value)}
                 >
                   {products.map((p) => (
                     <option key={p.id} value={p.id}>
@@ -238,6 +272,8 @@ export function InventoryControls({
                   name="warehouseId"
                   className={styles.selectInput}
                   required
+                  value={adjustWarehouseId}
+                  onChange={(e) => setAdjustWarehouseId(e.target.value)}
                 >
                   {warehouses.map((w) => (
                     <option key={w.id} value={w.id}>
@@ -255,6 +291,8 @@ export function InventoryControls({
                   step="1"
                   className={styles.fieldInput}
                   required
+                  value={adjustUnits}
+                  onChange={(e) => setAdjustUnits(e.target.value)}
                   placeholder="e.g. 10 or -5"
                 />
               </div>
@@ -265,6 +303,8 @@ export function InventoryControls({
                   name="why"
                   className={styles.fieldInput}
                   required
+                  value={adjustWhy}
+                  onChange={(e) => setAdjustWhy(e.target.value)}
                   placeholder="Restock / Cycle count"
                 />
               </div>
