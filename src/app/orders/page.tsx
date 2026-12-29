@@ -1,9 +1,8 @@
 import Link from "next/link";
 import { OrdersControls } from "@/components/orders/orders-controls";
-import { AppShell } from "@/components/shell/app-shell";
 import { Button } from "@/components/ui/button";
+import { requireRole } from "@/lib/auth-guard";
 import { getOrdersPageData } from "@/lib/orders/queries";
-import { getShellContext } from "@/lib/shell-context";
 import type { OrderStatus } from "@/models/Order";
 import styles from "@/app/orders/orders.module.scss";
 
@@ -25,7 +24,7 @@ function getStatusClass(status: OrderStatus): string {
 }
 
 export default async function OrdersPage({ searchParams }: OrdersPageProps) {
-  const { user, companyName } = await getShellContext();
+  const user = await requireRole("ADMIN", "SALES", "WAREHOUSE");
   const params = await searchParams;
 
   const search = params.search ?? "";
@@ -52,12 +51,7 @@ export default async function OrdersPage({ searchParams }: OrdersPageProps) {
   }
 
   return (
-    <AppShell
-      title="Orders"
-      userName={user.name || user.email}
-      role={user.role}
-      companyName={companyName}
-    >
+    <>
       <OrdersControls
         role={user.role}
         search={search}
@@ -154,6 +148,6 @@ export default async function OrdersPage({ searchParams }: OrdersPageProps) {
           )}
         </div>
       </div>
-    </AppShell>
+    </>
   );
 }

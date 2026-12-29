@@ -2,10 +2,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { OrderActionsPanel } from "@/components/orders/order-actions-panel";
-import { AppShell } from "@/components/shell/app-shell";
 import { Button } from "@/components/ui/button";
+import { requireRole } from "@/lib/auth-guard";
 import { getOrderDetailData } from "@/lib/orders/queries";
-import { getShellContext } from "@/lib/shell-context";
 import styles from "@/app/orders/orders.module.scss";
 
 interface OrderDetailPageProps {
@@ -13,7 +12,7 @@ interface OrderDetailPageProps {
 }
 
 export default async function OrderDetailPage({ params }: OrderDetailPageProps) {
-  const { user, companyName } = await getShellContext();
+  const user = await requireRole("ADMIN", "SALES", "WAREHOUSE");
   const { id } = await params;
 
   const order = await getOrderDetailData(user.companyId, id);
@@ -22,12 +21,7 @@ export default async function OrderDetailPage({ params }: OrderDetailPageProps) 
   }
 
   return (
-    <AppShell
-      title={`Order ${order.orderNumber}`}
-      userName={user.name || user.email}
-      role={user.role}
-      companyName={companyName}
-    >
+    <>
       <div className={styles.pageHeader}>
         <div>
           <h2>{order.orderNumber}</h2>
@@ -113,6 +107,6 @@ export default async function OrderDetailPage({ params }: OrderDetailPageProps) 
           </ul>
         </section>
       </div>
-    </AppShell>
+    </>
   );
 }

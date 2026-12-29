@@ -1,9 +1,8 @@
 import Link from "next/link";
 import { InventoryControls } from "@/components/inventory/inventory-controls";
-import { AppShell } from "@/components/shell/app-shell";
 import { Button } from "@/components/ui/button";
+import { requireRole } from "@/lib/auth-guard";
 import { getInventoryPageData } from "@/lib/inventory/queries";
-import { getShellContext } from "@/lib/shell-context";
 import styles from "@/app/inventory/inventory.module.scss";
 
 interface InventoryPageProps {
@@ -18,7 +17,7 @@ interface InventoryPageProps {
 export default async function InventoryPage({
   searchParams,
 }: InventoryPageProps) {
-  const { user, companyName } = await getShellContext();
+  const user = await requireRole("ADMIN", "SALES", "WAREHOUSE");
   const params = await searchParams;
 
   const search = params.search ?? "";
@@ -54,12 +53,7 @@ export default async function InventoryPage({
   }
 
   return (
-    <AppShell
-      title="Inventory"
-      userName={user.name || user.email}
-      role={user.role}
-      companyName={companyName}
-    >
+    <>
       <InventoryControls
         canWrite={canWrite}
         search={search}
@@ -161,6 +155,6 @@ export default async function InventoryPage({
           )}
         </div>
       </div>
-    </AppShell>
+    </>
   );
 }
