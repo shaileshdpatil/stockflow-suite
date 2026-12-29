@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import { Loader2 } from "lucide-react";
 import { loginAction, type LoginFormState } from "@/app/login/actions";
 import { Button } from "@/components/ui/button";
 import styles from "@/app/login/login.module.scss";
@@ -41,7 +42,7 @@ export function LoginForm() {
           type="password"
           autoComplete="current-password"
           required
-          placeholder="••••••••"
+          placeholder="Enter your password"
         />
       </div>
 
@@ -49,9 +50,17 @@ export function LoginForm() {
         type="submit"
         size="lg"
         disabled={isPending}
+        aria-busy={isPending}
         className={styles.submitButton}
       >
-        {isPending ? "Signing in..." : "Sign in"}
+        {isPending ? (
+          <>
+            <Loader2 className={styles.spinner} aria-hidden="true" />
+            Signing in...
+          </>
+        ) : (
+          "Sign in"
+        )}
       </Button>
     </form>
   );
