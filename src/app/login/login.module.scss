@@ -80,18 +80,26 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 2.5rem 1.5rem;
+  padding: 2rem 1rem;
+
+  @media (min-width: 640px) {
+    padding: 2.5rem 1.5rem;
+  }
 }
 
 .loginCard {
   width: 100%;
   max-width: 25rem;
-  padding: 2rem;
+  padding: 1.5rem;
   border: 1px solid var(--border);
   border-radius: var(--radius-xl);
   background-color: var(--card);
   color: var(--card-foreground);
   box-shadow: 0 16px 40px rgb(0 0 0 / 0.35);
+
+  @media (min-width: 640px) {
+    padding: 2rem;
+  }
 }
 
 .header {

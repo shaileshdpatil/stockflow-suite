@@ -60,18 +60,22 @@ export default async function CustomersPage({
           <tbody>
             {data.items.length === 0 ? (
               <tr>
-                <td colSpan={5} className={styles.emptyRow}>
+                <td colSpan={5} data-empty="true" className={styles.emptyRow}>
                   No customers found.
                 </td>
               </tr>
             ) : (
               data.items.map((c) => (
                 <tr key={c.id}>
-                  <td className="font-semibold text-accent">{c.code}</td>
-                  <td>{c.name}</td>
-                  <td>{c.email || "—"}</td>
-                  <td>{c.phone || "—"}</td>
-                  <td>{c.address || "—"}</td>
+                  <td data-label="Code" className="font-semibold text-accent">
+                    {c.code}
+                  </td>
+                  <td data-label="Store Name" data-primary="true">
+                    {c.name}
+                  </td>
+                  <td data-label="Email">{c.email || "—"}</td>
+                  <td data-label="Phone">{c.phone || "—"}</td>
+                  <td data-label="Address">{c.address || "—"}</td>
                 </tr>
               ))
             )}

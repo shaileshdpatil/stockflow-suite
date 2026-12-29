@@ -78,30 +78,30 @@ export default async function OrdersPage({ searchParams }: OrdersPageProps) {
           <tbody>
             {data.items.length === 0 ? (
               <tr>
-                <td colSpan={7} className={styles.emptyRow}>
+                <td colSpan={7} data-empty="true" className={styles.emptyRow}>
                   No orders match the current filters.
                 </td>
               </tr>
             ) : (
               data.items.map((row) => (
                 <tr key={row.id}>
-                  <td>
+                  <td data-label="Order #" data-primary="true">
                     <Link href={`/orders/${row.id}`} className={styles.orderLink}>
                       {row.orderNumber}
                     </Link>
                   </td>
-                  <td>
+                  <td data-label="Customer">
                     {row.customerName}{" "}
                     <span className="text-xs text-muted-foreground">
                       ({row.customerCode})
                     </span>
                   </td>
-                  <td>
+                  <td data-label="Warehouse">
                     {row.warehouseName} ({row.warehouseCode})
                   </td>
-                  <td>{row.itemCount}</td>
-                  <td>${row.total.toFixed(2)}</td>
-                  <td>
+                  <td data-label="Units">{row.itemCount}</td>
+                  <td data-label="Total">${row.total.toFixed(2)}</td>
+                  <td data-label="Status">
                     <span
                       className={`${styles.statusBadge} ${getStatusClass(
                         row.status
@@ -110,7 +110,9 @@ export default async function OrdersPage({ searchParams }: OrdersPageProps) {
                       {row.status}
                     </span>
                   </td>
-                  <td>{new Date(row.createdAt).toLocaleDateString()}</td>
+                  <td data-label="Created">
+                    {new Date(row.createdAt).toLocaleDateString()}
+                  </td>
                 </tr>
               ))
             )}

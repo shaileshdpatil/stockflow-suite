@@ -86,23 +86,29 @@ export default async function StockHistoryPage({
           <tbody>
             {data.items.length === 0 ? (
               <tr>
-                <td colSpan={6} className={styles.emptyRow}>
+                <td
+                  colSpan={6}
+                  data-empty="true"
+                  className={styles.emptyRow}
+                >
                   No stock history records found.
                 </td>
               </tr>
             ) : (
               data.items.map((row) => (
                 <tr key={row.id}>
-                  <td>{new Date(row.when).toLocaleString()}</td>
-                  <td>{row.who}</td>
-                  <td>
+                  <td data-label="When">
+                    {new Date(row.when).toLocaleString()}
+                  </td>
+                  <td data-label="Who">{row.who}</td>
+                  <td data-label="Product" data-primary="true">
                     <span className={styles.skuCell}>{row.productSku}</span>{" "}
                     {row.productName}
                   </td>
-                  <td>
+                  <td data-label="Warehouse">
                     {row.warehouseName} ({row.warehouseCode})
                   </td>
-                  <td>
+                  <td data-label="Units">
                     <span
                       className={
                         row.units >= 0
@@ -113,7 +119,7 @@ export default async function StockHistoryPage({
                       {row.units >= 0 ? `+${row.units}` : row.units}
                     </span>
                   </td>
-                  <td>{row.why}</td>
+                  <td data-label="Why">{row.why}</td>
                 </tr>
               ))
             )}

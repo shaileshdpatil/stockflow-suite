@@ -154,7 +154,7 @@ export default async function DashboardPage() {
               <tbody>
                 {metrics.topProducts.map((item) => (
                   <tr key={item.productId}>
-                    <td>
+                    <td data-label="SKU">
                       <Link
                         href={`/inventory?search=${encodeURIComponent(item.sku)}`}
                         className={styles.skuLink}
@@ -162,9 +162,11 @@ export default async function DashboardPage() {
                         {item.sku}
                       </Link>
                     </td>
-                    <td>{item.name}</td>
-                    <td>{item.unitsSold}</td>
-                    <td>${item.revenue.toFixed(2)}</td>
+                    <td data-label="Product" data-primary="true">
+                      {item.name}
+                    </td>
+                    <td data-label="Units Sold">{item.unitsSold}</td>
+                    <td data-label="Revenue">${item.revenue.toFixed(2)}</td>
                   </tr>
                 ))}
               </tbody>

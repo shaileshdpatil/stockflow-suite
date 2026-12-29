@@ -87,6 +87,7 @@ export default async function InventoryPage({
               <tr>
                 <td
                   colSpan={4 + visibleWarehouses.length}
+                  data-empty="true"
                   className={styles.emptyRow}
                 >
                   No products match the current filters.
@@ -95,14 +96,21 @@ export default async function InventoryPage({
             ) : (
               data.items.map((row) => (
                 <tr key={row.id}>
-                  <td className={styles.skuCell}>{row.sku}</td>
-                  <td>{row.name}</td>
-                  <td>${row.price.toFixed(2)}</td>
-                  <td>{row.reorderLevel}</td>
+                  <td data-label="SKU" className={styles.skuCell}>
+                    {row.sku}
+                  </td>
+                  <td data-label="Product" data-primary="true">
+                    {row.name}
+                  </td>
+                  <td data-label="Price">${row.price.toFixed(2)}</td>
+                  <td data-label="Reorder">{row.reorderLevel}</td>
                   {row.warehouses.map((cell) => {
                     const isLow = cell.available <= row.reorderLevel;
                     return (
-                      <td key={cell.warehouseId}>
+                      <td
+                        key={cell.warehouseId}
+                        data-label={`${cell.warehouseName} (${cell.warehouseCode})`}
+                      >
                         <div className={styles.whCell}>
                           <span
                             className={`${styles.availText} ${
