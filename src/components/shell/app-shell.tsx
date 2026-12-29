@@ -11,6 +11,7 @@ import {
   Package,
   ShoppingCart,
   Sparkles,
+  Store,
   X,
 } from "lucide-react";
 import { LogoutButton } from "@/components/auth/logout-button";
@@ -31,6 +32,7 @@ const NAV_ITEMS = [
   { href: "/inventory/history", label: "Stock History", icon: History },
   { href: "/orders", label: "Orders", icon: ShoppingCart },
   { href: "/assistant", label: "AI Assistant", icon: Sparkles },
+  { href: "/brand", label: "Brand page", icon: Store },
 ];
 
 export function AppShell({
