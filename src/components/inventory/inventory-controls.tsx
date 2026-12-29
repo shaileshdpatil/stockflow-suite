@@ -42,9 +42,7 @@ export function InventoryControls({
   const [searchValue, setSearchValue] = useState(search);
   const [showAddProduct, setShowAddProduct] = useState(false);
   const [showAdjustStock, setShowAdjustStock] = useState(false);
-  const [adjustRequestId, setAdjustRequestId] = useState(() =>
-    crypto.randomUUID()
-  );
+  const [adjustRequestId, setAdjustRequestId] = useState("");
 
   const [createState, createFormAction, isCreating] = useActionState(
     createProductAction,
