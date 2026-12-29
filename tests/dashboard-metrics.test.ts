@@ -2,6 +2,7 @@ import { MongoMemoryReplSet } from "mongodb-memory-server";
 import mongoose from "mongoose";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { getDashboardMetrics } from "../src/lib/dashboard/queries";
+import { connectDB } from "../src/lib/db";
 import { Company } from "../src/models/Company";
 import { Customer } from "../src/models/Customer";
 import { Order } from "../src/models/Order";
@@ -21,7 +22,8 @@ describe("getDashboardMetrics (company-scoped aggregations)", () => {
       replSet = await MongoMemoryReplSet.create({
         replSet: { count: 1 },
       });
-      await mongoose.connect(replSet.getUri());
+      process.env.MONGODB_URI = replSet.getUri();
+      await connectDB();
       await Promise.all([
         Company.init(),
         Customer.init(),
